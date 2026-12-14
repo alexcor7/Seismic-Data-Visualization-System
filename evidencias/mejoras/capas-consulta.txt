@@ -1,0 +1,12 @@
+ tablas_con_capas 
+------------------
+                2
+(1 row)
+
+      capa       |     entidad      |  valor   | posicion 
+-----------------+------------------+----------+----------
+ Población total | Mexico           | 16992418 |        1
+ Población total | Ciudad de Mexico |  9209944 |        2
+ Población total | Jalisco          |  8348151 |        3
+(3 rows)
+

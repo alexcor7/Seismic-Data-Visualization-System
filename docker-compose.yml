@@ -32,6 +32,9 @@ services:
       - ./sql/03-dim_sismos.sql:/docker-entrypoint-initdb.d/03-dim_sismos.sql
       - ./sql/04-dim_economia.sql:/docker-entrypoint-initdb.d/04-dim_economia.sql
       - ./sql/05-fact_impacto_sismos_imputed.sql:/docker-entrypoint-initdb.d/05-fact_impacto_sismos_imputed.sql
+      - ./sql/06-capas-territoriales.sql:/docker-entrypoint-initdb.d/06-capas-territoriales.sql
+      - ./sql/07-alertas-sismicas.sql:/docker-entrypoint-initdb.d/07-alertas-sismicas.sql
+      - ./sql/08-indice-filtros-3d.sql:/docker-entrypoint-initdb.d/08-indice-filtros-3d.sql
     environment:
       - POSTGRES_USER=postgres
       - POSTGRES_PASSWORD=postgres

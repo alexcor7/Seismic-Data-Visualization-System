@@ -1,0 +1,22 @@
+Consulta de los filtros de la vista 3D (M >= 6.5, profundidad 0-100 km, 2000-2025):
+EXPLAIN (ANALYZE, BUFFERS, COSTS OFF) SELECT s.id_sismo FROM dim_sismos s JOIN dim_tiempo t ON t.id_tiempo = s.id_sismo
+WHERE s.magnitud >= 6.5 AND s.profundidad BETWEEN 0 AND 100 AND t.fecha BETWEEN '2000-01-01' AND '2025-12-31';
+ANTES, ejecución 1:
+        ->  Parallel Seq Scan on dim_sismos s (actual time=0.494..13.051 rows=68 loops=3)
+Execution Time: 20.680 ms
+ANTES, ejecución 2:
+        ->  Parallel Seq Scan on dim_sismos s (actual time=0.562..12.718 rows=68 loops=3)
+Execution Time: 19.174 ms
+ANTES, ejecución 3:
+        ->  Parallel Seq Scan on dim_sismos s (actual time=2.255..11.990 rows=68 loops=3)
+Execution Time: 18.634 ms
+DESPUÉS, ejecución 1:
+  ->  Bitmap Heap Scan on dim_sismos s (actual time=0.058..0.331 rows=204 loops=1)
+Execution Time: 0.964 ms
+DESPUÉS, ejecución 2:
+  ->  Bitmap Heap Scan on dim_sismos s (actual time=0.058..0.403 rows=204 loops=1)
+Execution Time: 1.159 ms
+DESPUÉS, ejecución 3:
+  ->  Bitmap Heap Scan on dim_sismos s (actual time=0.054..0.364 rows=204 loops=1)
+Execution Time: 1.202 ms
+9880 kB (índice) vs tabla: 36 MB
