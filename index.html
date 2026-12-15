@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sismos · mejoras del tercer parcial</title>
+<style>
+:root{--bg:#f6f8fa;--fg:#1f2328;--mut:#59636e;--card:#fff;--bd:#d1d9e0;--ac:#116466}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mut:#9198a1;--card:#151b23;--bd:#30363d;--ac:#3fb68b}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,Segoe UI,Arial,sans-serif}
+main{max-width:860px;margin:auto;padding:32px 16px}
+h1{margin:0 0 4px}h2{margin-top:32px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:16px 20px;margin:14px 0}
+.mut{color:var(--mut)}a{color:var(--ac)}code{background:var(--bd);padding:1px 5px;border-radius:4px}
+img{max-width:100%;border:1px solid var(--bd);border-radius:8px}
+</style></head><body><main>
+<h1>Sismos · mejoras del tercer parcial</h1>
+<p class="mut">Fork de <em>Seismic Data Visualization System</em> (datos SSN e INEGI) · Alexis Cortés y Luis Villanueva · 3CV4</p>
+<p>Esta página es estática. La vista 3D, las capas y las alertas necesitan PHP y PostgreSQL, por lo que se ejecutan con Docker (ver más abajo). Aquí se resume qué se cambió y qué se probó.</p>
+
+<div class="card"><h2 style="margin-top:0">1 · Visualización 3D</h2>
+<p>Vista con Plotly (longitud, latitud y profundidad; magnitud en tamaño y color) alimentada por una API con filtros de fecha, magnitud, profundidad, estado y límite, con parámetros preparados.</p>
+<p><strong>Medido:</strong> con el índice de filtros, la consulta baja de ≈ 19–21 ms a ≈ 1 ms (≈ 20×), con 9.9 MB de índice sobre una tabla de 36 MB.</p>
+<p class="mut">Límite: la página 3D no se pudo abrir en un navegador durante las pruebas automáticas; la API sí está probada.</p></div>
+
+<div class="card"><h2 style="margin-top:0">2 · Capas territoriales</h2>
+<p>Catálogo de capas por entidad (población total, valor agregado censal, sismos registrados y magnitud máxima), derivadas de datos que el almacén ya tenía. Las sumas de cada capa coinciden con las tablas de origen.</p>
+<img src="evidencias/mejoras/capas-territoriales.png" alt="Captura de la página de capas territoriales"></div>
+
+<div class="card"><h2 style="margin-top:0">3 · Alertas sísmicas</h2>
+<p>Modelo con integridad: tabla <code>alerta_sismica</code> (FK al sismo, CHECK de nivel y estado, UNIQUE por sismo, fecha y fuente) y vista <code>v_sismo_con_alerta</code>. Se probó con <code>BEGIN … ROLLBACK</code>.</p>
+<p class="mut">Límite: no se cargaron alertas reales; el repositorio no incluye una fuente oficial.</p></div>
+
+<h2>Ejecutarlo</h2>
+<div class="card"><code>docker compose down -v &amp;&amp; docker compose up -d --build</code><br>
+Luego abrir <code>http://localhost/vista.html</code>.</div>
+
+<h2>Más información</h2>
+<ul>
+<li><a href="MEJORAS.md">Detalle de las mejoras (MEJORAS.md)</a></li>
+<li><a href="evidencias/mejoras/pruebas-mejoras.txt">Salida de las pruebas</a></li>
+<li><a href="analiticas/resultados.txt">Consultas analíticas</a></li>
+<li><a href="README.md">README del proyecto</a></li>
+</ul>
+</main></body></html>
